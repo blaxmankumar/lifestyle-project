@@ -23,7 +23,7 @@ jobs:
             echo "Connected to EC2"
 
             if [ ! -d "lifestyle-project" ]; then
-              git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git lifestyle-project
+              git clone https://github.com/blaxmankumar/lifestyle-project.git
             fi
 
             cd lifestyle-project
