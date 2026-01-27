@@ -3,134 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lifestyle — Immersive Experience</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <title>CineVerse — Movie Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg1: #0f2027;
-      --bg2: #203a43;
-      --bg3: #2c5364;
-      --accent1: #ff6a00;
-      --accent2: #00d2ff;
-      --accent3: #8e2de2;
+      --bg: #0b0f19;
+      --panel: #121a2f;
+      --card: #0f1629;
+      --primary: #ff2a6d;
+      --secondary: #05d9e8;
+      --accent: #f9f871;
+      --text: #e6e6e6;
+      --muted: #9aa4bf;
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #111, #000);
-      color: #fff;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #101a33, #05070f);
+      color: var(--text);
       overflow-x: hidden;
     }
 
-    /* ---------- Animated Gradient Background ---------- */
-    .animated-bg {
+    /* ===== Animated Background ===== */
+    .glow-bg {
       position: fixed;
       inset: 0;
-      background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), #000);
-      background-size: 400% 400%;
-      animation: gradientShift 20s ease infinite;
-      z-index: -3;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,42,109,0.2), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(5,217,232,0.2), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(249,248,113,0.15), transparent 40%);
+      animation: bgMove 20s linear infinite alternate;
     }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    @keyframes bgMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(-40px); }
     }
 
-    /* ---------- Floating Orbs ---------- */
-    .orbs span {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(255,255,255,0.4), transparent 70%);
-      animation: float 30s linear infinite;
-      filter: blur(10px);
-    }
-
-    .orbs span:nth-child(1) { top: 10%; left: 10%; animation-duration: 40s; }
-    .orbs span:nth-child(2) { top: 60%; left: 70%; animation-duration: 35s; }
-    .orbs span:nth-child(3) { top: 30%; left: 80%; animation-duration: 50s; }
-
-    @keyframes float {
-      from { transform: translateY(0) rotate(0deg); }
-      to { transform: translateY(-800px) rotate(360deg); }
-    }
-
-    /* ---------- Header ---------- */
-    header {
+    /* ===== Layout ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
       min-height: 100vh;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      background: rgba(10, 14, 28, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 2rem 1.5rem;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      padding: 2rem;
+      flex-direction: column;
+      gap: 2rem;
+      border-right: 1px solid rgba(255,255,255,0.05);
     }
 
-    .hero {
-      backdrop-filter: blur(12px);
-      background: rgba(0,0,0,0.4);
-      padding: 4rem;
-      border-radius: 2rem;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-      animation: fadeIn 2s ease;
-    }
-
-    .hero h1 {
-      font-size: 4rem;
-      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: textFlow 6s linear infinite;
-      background-size: 200% 200%;
     }
 
-    @keyframes textFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+    .menu a {
+      display: block;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: 0.3s;
+      margin-bottom: 0.5rem;
     }
 
-    .hero p { margin: 1rem 0 2rem; opacity: 0.8; }
-
-    .btn {
-      padding: 1rem 2rem;
-      border: none;
-      border-radius: 50px;
-      background: linear-gradient(135deg, var(--accent1), var(--accent2));
-      color: #000;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.3s, box-shadow 0.3s;
+    .menu a:hover,
+    .menu a.active {
+      background: linear-gradient(135deg, rgba(255,42,109,0.15), rgba(5,217,232,0.15));
+      color: white;
     }
 
-    .btn:hover {
-      transform: translateY(-5px) scale(1.05);
-      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-    }
-
-    /* ---------- Sections ---------- */
-    section {
-      padding: 6rem 10%;
-      position: relative;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* ===== Main ===== */
+    .main {
+      padding: 2rem 3rem;
+      display: flex;
+      flex-direction: column;
       gap: 2rem;
     }
 
+    /* ===== Top Bar ===== */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search {
+      background: var(--panel);
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 320px;
+    }
+
+    .search input {
+      background: transparent;
+      border: none;
+      color: white;
+      outline: none;
+      width: 100%;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255,42,109,0.15), rgba(5,217,232,0.15));
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      overflow: hidden;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1600&q=60');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: black;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* ===== Movie Grid ===== */
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
     .card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 2rem;
-      padding: 2rem;
-      backdrop-filter: blur(10px);
-      transform: translateY(50px);
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transform: translateY(30px);
       opacity: 0;
-      transition: 1s ease;
+      transition: 0.6s ease;
     }
 
     .card.show {
@@ -138,82 +223,140 @@
       opacity: 1;
     }
 
-    /* ---------- Gallery ---------- */
-    .gallery {
+    .poster {
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .info {
+      padding: 1rem;
+    }
+
+    .info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .rating {
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* ===== Hover Overlay ===== */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
+      place-items: center;
+      opacity: 0;
+      transition: 0.4s;
     }
 
-    .gallery img {
-      width: 100%;
-      border-radius: 1.5rem;
-      transition: transform 0.6s, filter 0.6s;
-      filter: grayscale(1);
+    .card:hover .overlay {
+      opacity: 1;
     }
 
-    .gallery img:hover {
-      transform: scale(1.1) rotate(2deg);
-      filter: grayscale(0);
-    }
-
-    /* ---------- Footer ---------- */
-    footer {
-      text-align: center;
-      padding: 3rem;
-      opacity: 0.6;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ===== Responsive ===== */
+    @media(max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main { padding: 1.5rem; }
     }
   </style>
 </head>
 <body>
-  <div class="animated-bg"></div>
+  <div class="glow-bg"></div>
 
-  <div class="orbs">
-    <span></span><span></span><span></span>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">CineVerse</div>
+
+      <nav class="menu">
+        <a class="active" href="#">🏠 Dashboard</a>
+        <a href="#">🔥 Trending</a>
+        <a href="#">🎬 Movies</a>
+        <a href="#">📺 Series</a>
+        <a href="#">⭐ Favorites</a>
+        <a href="#">⚙ Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="search">
+          🔍 <input type="text" placeholder="Search movies..." />
+        </div>
+
+        <div class="profile">
+          <span>Hello, Blaxman</span>
+          <div class="avatar">B</div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Featured Movie</h1>
+          <p>Experience futuristic worlds, intense drama, and cinematic visuals.</p>
+          <button class="btn">▶ Watch Trailer</button>
+        </div>
+      </section>
+
+      <!-- Movie Section -->
+      <section>
+        <h2 class="section-title">Popular Movies</h2>
+
+        <div class="grid">
+          <div class="card">
+            <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="overlay"><button class="btn">Play</button></div>
+            <div class="info">
+              <h4>Cyber Future</h4>
+              <div class="rating">⭐ 8.7</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="overlay"><button class="btn">Play</button></div>
+            <div class="info">
+              <h4>Midnight City</h4>
+              <div class="rating">⭐ 8.2</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="overlay"><button class="btn">Play</button></div>
+            <div class="info">
+              <h4>Lost Galaxy</h4>
+              <div class="rating">⭐ 9.0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="overlay"><button class="btn">Play</button></div>
+            <div class="info">
+              <h4>Neon Streets</h4>
+              <div class="rating">⭐ 8.5</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
   </div>
 
-  <header>
-    <div class="hero">
-      <h1>My Lifestyle</h1>
-      <p>Design. Motion. Energy. A personal immersive digital space.</p>
-      <button class="btn" onclick="scrollToContent()">Explore More</button>
-    </div>
-  </header>
-
-  <section id="content">
-    <h2>✨ What Defines My Lifestyle</h2>
-    <div class="cards">
-      <div class="card">🚀 Growth mindset and continuous learning</div>
-      <div class="card">🎧 Music + focus + deep work sessions</div>
-      <div class="card">🌍 Travel, culture, and exploration</div>
-      <div class="card">💻 Tech, creativity, and building ideas</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>📸 Moments & Vibes</h2>
-    <div class="gallery">
-      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" />
-      <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=60" />
-      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" />
-      <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=800&q=60" />
-    </div>
-  </section>
-
-  <footer>
-    <p>Built with ❤️ using HTML, CSS & JavaScript</p>
-  </footer>
-
   <script>
-    function scrollToContent() {
-      document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
-    }
-
+    // Simple reveal animation
     const cards = document.querySelectorAll('.card');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
