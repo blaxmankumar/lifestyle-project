@@ -2,27 +2,35 @@ name: Deploy Lifestyle Website
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v3
 
-    - name: Build Docker Image
-      run: docker build -t lifestyle .
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_KEY }}
+          port: 22
+          script: |
+            echo "Connected to EC2"
 
-    - name: Deploy to EC2
-      uses: appleboy/ssh-action@v1.0.3
-      with:
-        host: ${{ secrets.EC2_HOST }}
-        username: ${{ secrets.EC2_USER }}
-        key: ${{ secrets.EC2_KEY }}
-        script: |
-          docker stop lifestyle || true
-          docker rm lifestyle || true
-          docker pull nginx || true
-          docker run -d -p 80:80 --name lifestyle lifestyle
+            if [ ! -d "lifestyle-project" ]; then
+              git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git lifestyle-project
+            fi
+
+            cd lifestyle-project
+            git pull origin main
+
+            docker stop lifestyle || true
+            docker rm lifestyle || true
+
+            docker build -t lifestyle .
+            docker run -d -p 80:80 --name lifestyle lifestyle
